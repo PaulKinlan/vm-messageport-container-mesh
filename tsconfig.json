@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["./worker-configuration.d.ts"],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "public/lib/port-broker.js",
+    "public/lib/port-broker.d.ts",
+    "public/lib/syntax-highlight.js",
+    "public/lib/syntax-highlight.d.ts"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vm-messageport-container-mesh",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/styles.css",
+      "/app.js",
+      "/*.js",
+      "/lib/*",
+      "/api/*"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
