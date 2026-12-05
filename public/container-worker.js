@@ -386,10 +386,10 @@ function attachMeshPort(port) {
 }
 
 async function bootContainer(msg) {
-  const jspi = checkJspi();
-  if (!jspi.ok) {
+  const jspi = await checkJspi();
+  if (!jspi?.ok) {
     throw new Error(
-      `WebAssembly JSPI unavailable: ${jspi.reason || "WebAssembly.Suspending missing"}`
+      `WebAssembly JSPI unavailable: ${jspi?.why || jspi?.reason || "WebAssembly.Suspending missing"}`
     );
   }
 

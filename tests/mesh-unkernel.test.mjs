@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { createKernel, MemoryFs } from "unkernel";
+import { readFileSync } from "node:fs";
+import { checkJspi, createKernel, MemoryFs } from "unkernel";
 import { createPortBroker } from "../public/lib/port-broker.js";
 import { DEFAULT_FIXTURES } from "../src/worker.ts";
 
@@ -311,5 +312,13 @@ describe("Two real Unkernel Linux 7.x containers wired over Node MessageChannel"
       chanB.port2.close();
       await Promise.allSettled([vmA.stop(), vmB.stop()]);
     }
+  });
+
+  it("awaits async checkJspi() in container-worker.js and verifies JSPI availability", async () => {
+    const workerSrc = readFileSync(new URL("../public/container-worker.js", import.meta.url), "utf8");
+    assert.match(workerSrc, /await\s+checkJspi\s*\(/);
+    assert.doesNotMatch(workerSrc, /(?<!await\s+)checkJspi\s*\(/);
+    const res = await checkJspi();
+    assert.equal(res?.ok, true, `Expected checkJspi() to resolve { ok: true }, got ${JSON.stringify(res)}`);
   });
 });
